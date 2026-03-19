@@ -78,6 +78,7 @@ class TemplateModel:
     def create_templates(self, acadModel, y_base=0, espaciado_horizontal_entre_templates=90,
                          block_name="MY_TEMPLATE_SMALL"):
 
+        self.templates_list = []
         templates_config = {
             "03-N22453-AC": {
                 "DESIGNER_NAME": "Juan Gomez",
@@ -140,5 +141,68 @@ class TemplateModel:
                 if template_attributes.TagString.strip().upper() == "ID":
                     template_attributes.TextString = f"{key}"
 
+            self.templates_list.append((key, x_pos, y_base))
+        print(self.templates_list)
 
+    def print_templates_to_pdf_fixed_window(self, acad_doc, output_dir,
+                                            W=80.0, H=55.0,  # <-- AJUSTA ESTO
+                                            x0=0.0, y0=0.0,  # offset desde el punto de inserción
+                                            pc3="DWG To PDF.pc3",
+                                            paper="ANSI full bleed A (8.50 x 11.00 Inches)",
+                                            ctb="monochrome.ctb"):
+        """
+        Imprime cada template usando una ventana FIJA (sin bounding box).
+        Usa las posiciones guardadas en self.templates_list: [(key, x_pos, y_base), ...]
+        """
 
+        if not hasattr(self, "templates_list") or not self.templates_list:
+            raise RuntimeError("templates_list está vacío. Ejecuta create_templates() primero.")
+
+        os.makedirs(output_dir, exist_ok=True)
+        layouts = acad_doc.Layouts
+        pdfs = []
+
+        for i, item in enumerate(self.templates_list, start=1):
+            # item = (key, x_pos, y_base)
+            key, x_pos, y_base = item
+
+            # Ventana fija
+            ll = self.aDouble((x_pos + x0, y_base + y0, 0.0))
+            ur = self.aDouble((x_pos + x0 + W, y_base + y0 + H, 0.0))
+
+            pdf_path = os.path.join(output_dir, f"{key}.pdf")
+
+            # Layout temporal
+            layout_name = f"_TMP_{i}"
+            try:
+                layouts.Item(layout_name).Delete()
+            except Exception:
+                pass
+
+            lo = layouts.Add(layout_name)
+            acad_doc.ActiveLayout = lo
+
+            # Config plot
+            lo.ConfigName = pc3
+            lo.CanonicalMediaName = paper
+            lo.PlotType = 4  # Window
+            lo.SetWindowToPlot(ll, ur)
+            lo.UseStandardScale = True
+            lo.StandardScale = 0  # Fit
+            lo.CenterPlot = True
+
+            if ctb:
+                lo.StyleSheet = ctb
+            lo.PlotWithPlotStyles = True
+
+            # Plot
+            acad_doc.Plot.PlotToFile(pdf_path, pc3)
+
+            # Limpiar layout
+            acad_doc.ActiveLayout = layouts.Item("Model")
+            lo.Delete()
+
+            pdfs.append(pdf_path)
+            time.sleep(0.25)
+
+        return pdfs
