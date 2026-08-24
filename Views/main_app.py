@@ -1,6 +1,5 @@
 import os
 
-from PyQt6.QtPrintSupport import QPrinter
 from PyQt6.QtWidgets import (
     QMainWindow,
     QMessageBox,
@@ -9,25 +8,104 @@ from PyQt6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QHeaderView,
-    QFileDialog
+    QFileDialog,
+    QApplication,
+    QGridLayout,
+    QHBoxLayout,
+    QScrollArea,
+    QSizePolicy,
+    QSplitter,
+    QSystemTrayIcon,
+    QTabWidget,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
 )
-from PyQt6.QtGui import QFontDatabase, QFont, QColor
+from PyQt6.QtGui import QAction, QFontDatabase, QFont, QColor, QIcon
 from PyQt6.QtCore import Qt
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Border, Side, Alignment
 from openpyxl.utils import get_column_letter
 
 
-from UI_Main import Ui_EasyConnectACAD
 from Controllers.controller import Controller
+from Views import theme
+from Views.ct_group_card import build_ct_group_card, phase_headers
+from Views.summary_tab import SUMMARY_SECTIONS, build_summary_tab, clone_table
+from Views.widgets import (
+    APP_ICON_FILE,
+    NoWheelComboBox,
+    app_icon,
+    card_title,
+    danger_button,
+    field_label,
+    image_path,
+    logo_label,
+    make_card,
+    primary_button,
+    secondary_button,
+    section_title,
+    set_button_icon,
+)
+
+APP_TITLE = "CTs Manager"
+APP_SUBTITLE = "Current transformer selection and supplier quotation tool"
+
+COOLING_CLASS_OPTIONS = ["ONAN", "ONAN/ONAF", "ONAN/ONAF/ONAF"]
+
+DEFAULT_NOTE = "This CT is intended for use inside a transformer filled with mineral oil."
+
+# Values carried over from the previous UI so the app opens with the same
+# working example it has always had.
+GENERAL_DEFAULTS = {
+    "i_so": "22235",
+    "i_ct_groups_qty": "2",
+    "i_transformer_kVA": "33000",
+    "i_HV_voltage": "69000",
+    "i_LV_voltage": "6600",
+    "i_TV_voltage": "0",
+    "i_frequency": "60",
+    "i_ct_pocket_H": "18",
+    "i_ct_pocket_H0": "20",
+    "i_pct_down_hv": "10",
+    "i_pct_down_lv": "0",
+    "i_pct_down_tv": "0",
+}
+
+# Per group index: (tag suffix, bushing OD, height, application)
+GROUP_DEFAULTS = {
+    1: {"tag": "1", "bushing_od": "4", "height": "4", "application": "PREDEFINED",
+        "ratio": "200/100", "accuracy": "10L200", "leads": "2", "thermal": "2"},
+    2: {"tag": "", "bushing_od": "4", "height": "3", "application": "WTI",
+        "ratio": "", "accuracy": "", "leads": "", "thermal": ""},
+    3: {"tag": "2", "bushing_od": "4", "height": "6", "application": "PREDEFINED",
+        "ratio": "", "accuracy": "", "leads": "", "thermal": ""},
+}
+
+# The LV first group historically used a larger bushing.
+BUSHING_OD_OVERRIDES = {("CTX", 1): "5"}
+
+FAMILIES = (
+    ("CTH", "HV", "HV CTs"),
+    ("CTX", "LV", "LV CTs"),
+    ("CTT", "TV", "TV CTs"),
+)
 
 
-class MainApp(QMainWindow, Ui_EasyConnectACAD):
+class MainApp(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        # UI base
-        self.setupUi(self)
+        # Tray state: the window hides instead of closing while a tray icon exists.
+        self._tray_icon = None
+        self._allow_exit = False
+        self._tray_hide_notice_shown = False
+        self._summary_dirty = True
+
+        # UI built entirely in code (the Qt Designer file is gone)
+        self._build_ui()
+        theme.apply_theme(self)
+        self._apply_default_values()
 
         # init visual
         self.init_fonts()
@@ -42,25 +120,561 @@ class MainApp(QMainWindow, Ui_EasyConnectACAD):
         self.controller = Controller(self)
 
     # =========================================================
+    # UI CONSTRUCTION
+    # =========================================================
+    def _build_ui(self):
+        """Create the whole window: header, general panel, CT tabs and menu."""
+        self.setWindowTitle(f"{APP_TITLE} — PTI Transformers")
+        self.setMinimumSize(1280, 820)
+        self.resize(1670, 1000)
+
+        self.setWindowIcon(app_icon())
+
+        central = QWidget()
+        central.setObjectName("centralRoot")
+        self.setCentralWidget(central)
+
+        root = QVBoxLayout(central)
+        root.setContentsMargins(12, 12, 12, 12)
+        root.setSpacing(10)
+
+        root.addWidget(self._build_hero())
+
+        # Left: project/transformer data. Right: the CT tabs.
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+        splitter.setChildrenCollapsible(False)
+        splitter.addWidget(self._build_general_panel())
+        splitter.addWidget(self._build_tabs())
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([380, 1240])
+        root.addWidget(splitter, 1)
+
+        self._build_menu()
+        self._build_status_bar()
+
+    def _build_hero(self) -> QWidget:
+        card, layout = make_card("heroCard", margins=(16, 12, 16, 12), spacing=14)
+        row = QHBoxLayout()
+        row.setSpacing(14)
+
+        row.addWidget(logo_label(APP_ICON_FILE, size=48))
+
+        text_column = QVBoxLayout()
+        text_column.setSpacing(2)
+        title = QLabel(APP_TITLE)
+        title.setObjectName("heroTitle")
+        title.setFont(QFont("Segoe UI", 16, QFont.Weight.Bold))
+        subtitle = QLabel(APP_SUBTITLE)
+        subtitle.setObjectName("heroSubtitle")
+        text_column.addWidget(title)
+        text_column.addWidget(subtitle)
+        row.addLayout(text_column)
+        row.addStretch(1)
+
+        self.btn_export_excel = primary_button(
+            "Export to Excel + Outlook",
+            icon="excel.png",
+            tooltip="Build the supplier report, save it as Excel and open an Outlook draft.",
+        )
+        row.addWidget(self.btn_export_excel)
+
+        layout.addLayout(row)
+        return card
+
+    def _build_general_panel(self) -> QWidget:
+        """Left column: order data, transformer ratings and calculated currents."""
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setMinimumWidth(340)
+        scroll.setMaximumWidth(460)
+
+        container = QWidget()
+        container_layout = QVBoxLayout(container)
+        container_layout.setContentsMargins(0, 0, 6, 0)
+        container_layout.setSpacing(10)
+
+        card, layout = make_card("generalCard", margins=(14, 12, 14, 14), spacing=10)
+        layout.addWidget(card_title("Project data"))
+
+        order_grid = QGridLayout()
+        order_grid.setHorizontalSpacing(10)
+        order_grid.setVerticalSpacing(7)
+        order_grid.setColumnStretch(1, 1)
+
+        self.i_so = QLineEdit()
+        self.i_so.setPlaceholderText("SO number")
+        self.i_so.setToolTip("Sales Order number. This is what identifies a saved project.")
+        self.i_ct_groups_qty = QLineEdit()
+        self.i_ct_groups_qty.setPlaceholderText("2")
+
+        order_grid.addWidget(field_label("Sales Order (SO)"), 0, 0)
+        order_grid.addWidget(self.i_so, 0, 1)
+        order_grid.addWidget(field_label("CT groups qty"), 1, 0)
+        order_grid.addWidget(self.i_ct_groups_qty, 1, 1)
+        layout.addLayout(order_grid)
+
+        layout.addWidget(self._build_project_crud())
+
+        layout.addWidget(section_title("Transformer ratings"))
+        ratings = QGridLayout()
+        ratings.setHorizontalSpacing(10)
+        ratings.setVerticalSpacing(7)
+        ratings.setColumnStretch(1, 1)
+
+        self.i_transformer_kVA = QLineEdit()
+        self.i_HV_voltage = QLineEdit()
+        self.i_LV_voltage = QLineEdit()
+        self.i_TV_voltage = QLineEdit()
+        self.box_Cooling_Class = NoWheelComboBox()
+        self.box_Cooling_Class.addItems(COOLING_CLASS_OPTIONS)
+        self.i_frequency = QLineEdit()
+
+        for row_index, (caption, widget) in enumerate(
+            (
+                ("Rated power [kVA]", self.i_transformer_kVA),
+                ("HV nominal voltage [V]", self.i_HV_voltage),
+                ("LV nominal voltage [V]", self.i_LV_voltage),
+                ("TV nominal voltage [V]", self.i_TV_voltage),
+                ("Cooling class", self.box_Cooling_Class),
+                ("Frequency [Hz]", self.i_frequency),
+            )
+        ):
+            ratings.addWidget(field_label(caption), row_index, 0)
+            ratings.addWidget(widget, row_index, 1)
+        layout.addLayout(ratings)
+
+        layout.addWidget(section_title("Tap regulation (% down)"))
+        pct = QGridLayout()
+        pct.setHorizontalSpacing(10)
+        pct.setVerticalSpacing(7)
+        pct.setColumnStretch(1, 1)
+
+        self.i_pct_down_hv = QLineEdit()
+        self.i_pct_down_lv = QLineEdit()
+        self.i_pct_down_tv = QLineEdit()
+        for row_index, (caption, widget) in enumerate(
+            (
+                ("HV % down", self.i_pct_down_hv),
+                ("LV % down", self.i_pct_down_lv),
+                ("TV % down", self.i_pct_down_tv),
+            )
+        ):
+            pct.addWidget(field_label(caption), row_index, 0)
+            pct.addWidget(widget, row_index, 1)
+        layout.addLayout(pct)
+
+        layout.addWidget(section_title("Calculated line currents"))
+        amps = QGridLayout()
+        amps.setHorizontalSpacing(10)
+        amps.setVerticalSpacing(7)
+        amps.setColumnStretch(1, 1)
+
+        self.o_HV_amps = QLineEdit()
+        self.o_LV_amps = QLineEdit()
+        self.o_TV_amps = QLineEdit()
+        for row_index, (caption, widget) in enumerate(
+            (
+                ("HV max amps", self.o_HV_amps),
+                ("LV max amps", self.o_LV_amps),
+                ("TV max amps", self.o_TV_amps),
+            )
+        ):
+            widget.setObjectName("outputField")
+            widget.setReadOnly(True)
+            widget.setToolTip("Calculated as kVA x 1000 / (sqrt(3) x nominal voltage).")
+            amps.addWidget(field_label(caption), row_index, 0)
+            amps.addWidget(widget, row_index, 1)
+        layout.addLayout(amps)
+
+        layout.addWidget(section_title("CT pocket"))
+        pocket = QGridLayout()
+        pocket.setHorizontalSpacing(10)
+        pocket.setVerticalSpacing(7)
+        pocket.setColumnStretch(1, 1)
+
+        self.i_ct_pocket_H = QLineEdit()
+        self.i_ct_pocket_H0 = QLineEdit()
+        pocket.addWidget(field_label("Pocket H"), 0, 0)
+        pocket.addWidget(self.i_ct_pocket_H, 0, 1)
+        pocket.addWidget(field_label("Pocket H0"), 1, 0)
+        pocket.addWidget(self.i_ct_pocket_H0, 1, 1)
+        layout.addLayout(pocket)
+
+        container_layout.addWidget(card)
+        container_layout.addStretch(1)
+        scroll.setWidget(container)
+        return scroll
+
+    def _build_project_crud(self) -> QWidget:
+        """Save / load / delete the whole project, keyed by its SO number.
+
+        The project data on this panel *is* the record: there is no separate
+        quotation entity to name.
+        """
+        frame, layout = make_card("subCard", margins=(10, 10, 10, 10), spacing=8)
+        layout.addWidget(section_title("Saved projects"))
+
+        self.box_saved_projects = NoWheelComboBox()
+        self.box_saved_projects.setToolTip("Projects already stored in the local database.")
+        self.box_saved_projects.setPlaceholderText("No saved projects yet")
+        layout.addWidget(self.box_saved_projects)
+
+        top_row = QHBoxLayout()
+        top_row.setSpacing(6)
+        self.btn_load_project = secondary_button(
+            "Load", icon="folder.png", tooltip="Load the selected project into the form."
+        )
+        self.btn_save_project = primary_button(
+            "Save",
+            icon="add.png",
+            tooltip="Save the current form under the SO number above, overwriting it if it exists.",
+        )
+        top_row.addWidget(self.btn_load_project)
+        top_row.addWidget(self.btn_save_project)
+        layout.addLayout(top_row)
+
+        bottom_row = QHBoxLayout()
+        bottom_row.setSpacing(6)
+        self.btn_new_project = secondary_button(
+            "New", icon="refresh.png", tooltip="Clear the form to start a new project."
+        )
+        self.btn_delete_project = danger_button(
+            "Delete",
+            icon="warning.png",
+            tooltip="Delete the selected project from the database.",
+        )
+        bottom_row.addWidget(self.btn_new_project)
+        bottom_row.addWidget(self.btn_delete_project)
+        layout.addLayout(bottom_row)
+
+        return frame
+
+    def set_saved_projects(self, project_numbers: list, keep_current: str = ""):
+        """Refresh the saved-project selector without firing signals."""
+        combo = self.box_saved_projects
+        previous = keep_current or combo.currentText().strip()
+
+        combo.blockSignals(True)
+        try:
+            combo.clear()
+            combo.addItems([str(number) for number in project_numbers])
+            if previous and combo.findText(previous) >= 0:
+                combo.setCurrentText(previous)
+            elif combo.count():
+                combo.setCurrentIndex(0)
+        finally:
+            combo.blockSignals(False)
+
+    def selected_project_no(self) -> str:
+        return self.box_saved_projects.currentText().strip()
+
+    def _build_tabs(self) -> QWidget:
+        """Right column: one tab per winding plus the consolidated Summary tab."""
+        self.tab_general = QTabWidget()
+        self.tab_general.setObjectName("tab_general")
+        self.tab_general.setDocumentMode(False)
+
+        tab_icon_path = image_path("current-transformer.png")
+        icon = QIcon(tab_icon_path) if os.path.exists(tab_icon_path) else QIcon()
+
+        for prefix, family_label, tab_label in FAMILIES:
+            self.tab_general.addTab(self._build_family_tab(prefix, family_label), icon, tab_label)
+
+        # Summary tab is created by MainApp._build_summary_tab (Views/summary_tab.py)
+        self.tab_general.addTab(self._build_summary_tab(), icon, "SUMMARY")
+
+        # Bugfix: the old UI opened on the TV tab.
+        self.tab_general.setCurrentIndex(0)
+        self.tab_general.currentChanged.connect(self._on_tab_changed)
+        return self.tab_general
+
+    def _build_family_tab(self, prefix: str, family_label: str) -> QWidget:
+        """One winding tab: editable CT cards on the left, generated tables right."""
+        page = QWidget()
+        page_layout = QVBoxLayout(page)
+        page_layout.setContentsMargins(8, 10, 8, 8)
+        page_layout.setSpacing(8)
+
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+        splitter.setChildrenCollapsible(False)
+
+        # ---------------- left: the three CT group cards ----------------
+        cards_scroll = QScrollArea()
+        cards_scroll.setWidgetResizable(True)
+        cards_container = QWidget()
+        cards_layout = QVBoxLayout(cards_container)
+        cards_layout.setContentsMargins(2, 2, 8, 2)
+        cards_layout.setSpacing(10)
+
+        for index in (1, 2, 3):
+            cards_layout.addWidget(build_ct_group_card(self, prefix, index, family_label))
+
+        reset_button = secondary_button(
+            f"Reset all {prefix} groups",
+            icon="refresh.png",
+            tooltip=f"Clear every field, combo and table of the three {prefix} groups.",
+        )
+        setattr(self, f"btn_reset_{prefix}", reset_button)
+        cards_layout.addWidget(reset_button)
+        cards_layout.addStretch(1)
+
+        cards_scroll.setWidget(cards_container)
+        splitter.addWidget(cards_scroll)
+
+        # ---------------- right: generated output tables ----------------
+        output_scroll = QScrollArea()
+        output_scroll.setWidgetResizable(True)
+        output_container = QWidget()
+        output_layout = QVBoxLayout(output_container)
+        output_layout.setContentsMargins(8, 2, 2, 2)
+        output_layout.setSpacing(10)
+
+        stacked_card, stacked_layout = make_card("generalCard", margins=(12, 10, 12, 12), spacing=8)
+        stacked_layout.addWidget(card_title(f"{family_label} CT stack arrangement"))
+        stacked_table = QTableWidget()
+        stacked_table.setObjectName(f"table{prefix}Stacked")
+        stacked_table.setColumnCount(4)
+        stacked_table.setHorizontalHeaderLabels(phase_headers(prefix))
+        stacked_table.setMinimumHeight(220)
+        setattr(self, f"table{prefix}Stacked", stacked_table)
+        stacked_layout.addWidget(stacked_table)
+        output_layout.addWidget(stacked_card)
+
+        summary_card, summary_layout = make_card("generalCard", margins=(12, 10, 12, 12), spacing=8)
+        summary_layout.addWidget(card_title(f"{family_label} CT summary"))
+        summary_table = QTableWidget()
+        summary_table.setObjectName(f"table{family_label}CTSummary")
+        summary_table.setMinimumHeight(420)
+        setattr(self, f"table{family_label}CTSummary", summary_table)
+        summary_layout.addWidget(summary_table)
+        output_layout.addWidget(summary_card, 1)
+
+        output_scroll.setWidget(output_container)
+        splitter.addWidget(output_scroll)
+
+        splitter.setStretchFactor(0, 3)
+        splitter.setStretchFactor(1, 4)
+        page_layout.addWidget(splitter)
+        return page
+
+    def _build_summary_tab(self) -> QWidget:
+        """Consolidated supplier report (see Views/summary_tab.py)."""
+        self._summary_dirty = True
+        return build_summary_tab(self)
+
+    def _on_tab_changed(self, index: int):
+        """Refresh the SUMMARY tab only when the user actually opens it."""
+        if self.tab_general.tabText(index).strip().upper() == "SUMMARY":
+            self.refresh_summary_tab()
+
+    def refresh_summary_tab(self):
+        """Mirror the per-winding tables and header values into the SUMMARY tab."""
+        for _family, source_summary, source_stacked, mirror_summary, mirror_stacked in SUMMARY_SECTIONS:
+            source = getattr(self, source_summary, None)
+            target = getattr(self, mirror_summary, None)
+            if source is not None and target is not None:
+                clone_table(source, target)
+
+            source = getattr(self, source_stacked, None)
+            target = getattr(self, mirror_stacked, None)
+            if source is not None and target is not None:
+                clone_table(source, target)
+
+        self._refresh_summary_header()
+        self._summary_dirty = False
+
+    def _refresh_summary_header(self):
+        def pair(voltage_widget, amps_widget) -> str:
+            voltage = voltage_widget.text().strip() or "—"
+            amps = amps_widget.text().strip()
+            return f"{voltage} V / {amps} A" if amps else f"{voltage} V"
+
+        values = {
+            "summary_val_so": self.i_so.text().strip() or "—",
+            "summary_val_kva": self.i_transformer_kVA.text().strip() or "—",
+            "summary_val_cooling": self.box_Cooling_Class.currentText().strip() or "—",
+            "summary_val_frequency": self.i_frequency.text().strip() or "—",
+            "summary_val_hv": pair(self.i_HV_voltage, self.o_HV_amps),
+            "summary_val_lv": pair(self.i_LV_voltage, self.o_LV_amps),
+            "summary_val_tv": pair(self.i_TV_voltage, self.o_TV_amps),
+            "summary_val_pocket": (
+                f"{self.i_ct_pocket_H.text().strip() or '—'} / "
+                f"{self.i_ct_pocket_H0.text().strip() or '—'}"
+            ),
+        }
+
+        for attr_name, text in values.items():
+            label = getattr(self, attr_name, None)
+            if label is not None:
+                label.setText(text)
+
+    def mark_summary_dirty(self):
+        """Flag the SUMMARY tab as stale; it refreshes when the user opens it."""
+        self._summary_dirty = True
+        if self.tab_general.tabText(self.tab_general.currentIndex()).strip().upper() == "SUMMARY":
+            self.refresh_summary_tab()
+
+    # =========================================================
+    # WINDOW BEHAVIOUR
+    # =========================================================
+    def _toggle_always_on_top(self):
+        """Pin or unpin the window so it stays above other applications."""
+        pinned = self.btn_pin_window.isChecked()
+        self.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, pinned)
+        # Changing window flags detaches the native window on Windows.
+        self.show()
+
+        self.btn_pin_window.setProperty("active", pinned)
+        self.btn_pin_window.setToolTip(
+            "Window pinned on top. Click to unpin."
+            if pinned
+            else "Keep this window always on top of other applications."
+        )
+        self.btn_pin_window.style().unpolish(self.btn_pin_window)
+        self.btn_pin_window.style().polish(self.btn_pin_window)
+
+    # ---------------------------------------------------------
+    # System tray / background operation
+    # ---------------------------------------------------------
+    def set_tray_icon(self, tray_icon):
+        """Receive the tray icon created in main.py."""
+        self._tray_icon = tray_icon
+
+    def restore_from_tray(self, *_args):
+        """Bring the window back from the notification area."""
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def on_tray_activated(self, reason):
+        if reason in (
+            QSystemTrayIcon.ActivationReason.Trigger,
+            QSystemTrayIcon.ActivationReason.DoubleClick,
+        ):
+            self.restore_from_tray()
+
+    def export_from_tray(self, *_args):
+        """Run the export from the tray menu, showing the window first."""
+        self.restore_from_tray()
+        self.export_to_excel()
+
+    def exit_from_tray(self, *_args):
+        """The only path that actually terminates the application."""
+        self._allow_exit = True
+        if self._tray_icon is not None:
+            self._tray_icon.hide()
+        QApplication.instance().quit()
+
+    def closeEvent(self, event):
+        """Hide to the tray instead of quitting, so work in progress survives."""
+        tray_available = self._tray_icon is not None and self._tray_icon.isVisible()
+
+        if tray_available and not self._allow_exit:
+            self.hide()
+            event.ignore()
+
+            if not self._tray_hide_notice_shown:
+                self._tray_hide_notice_shown = True
+                self._tray_icon.showMessage(
+                    APP_TITLE,
+                    "Still running in the notification area. "
+                    "Double-click the icon to reopen, or use Exit to close it.",
+                    QSystemTrayIcon.MessageIcon.Information,
+                    4000,
+                )
+            return
+
+        super().closeEvent(event)
+
+    def _build_menu(self):
+        menubar = self.menuBar()
+
+        file_menu = menubar.addMenu("File")
+
+        self.actionOpen_ACAD = QAction("Open ACAD master drawing", self)
+        self.actionOpen_ACAD.setStatusTip("Open the master DWG file in AutoCAD.")
+        set_button_icon(self.actionOpen_ACAD, "folder.png")
+        file_menu.addAction(self.actionOpen_ACAD)
+
+        self.actionExport_PDF = QAction("Export summary to Excel + Outlook", self)
+        self.actionExport_PDF.setStatusTip(
+            "Save the CT report as Excel and open an Outlook draft with the tables embedded."
+        )
+        set_button_icon(self.actionExport_PDF, "excel.png")
+        file_menu.addAction(self.actionExport_PDF)
+
+        # Pin button lives in the menu bar corner, like TemplateManager.
+        self.btn_pin_window = QToolButton()
+        self.btn_pin_window.setText("📌")
+        self.btn_pin_window.setCheckable(True)
+        self.btn_pin_window.setToolTip("Keep this window always on top of other applications.")
+        self.btn_pin_window.clicked.connect(self._toggle_always_on_top)
+        menubar.setCornerWidget(self.btn_pin_window, Qt.Corner.TopRightCorner)
+
+    def _build_status_bar(self):
+        self.status_hint = QLabel("Ready.")
+        self.statusBar().addWidget(self.status_hint)
+
+    def _apply_default_values(self):
+        """Seed the form with the sample values the tool has always opened with."""
+        for attr_name, value in GENERAL_DEFAULTS.items():
+            widget = getattr(self, attr_name, None)
+            if widget is not None:
+                widget.setText(value)
+
+        self.box_Cooling_Class.setCurrentText("ONAN")
+
+        for prefix, _family_label, _tab_label in FAMILIES:
+            for index, values in GROUP_DEFAULTS.items():
+                base = f"{prefix}{index}"
+                tag_suffix = values["tag"]
+                if tag_suffix:
+                    getattr(self, f"i_{base}_tag").setText(f"{prefix}{tag_suffix}")
+
+                bushing_od = BUSHING_OD_OVERRIDES.get((prefix, index), values["bushing_od"])
+                getattr(self, f"i_{base}_Bushing_OD").setText(bushing_od)
+                getattr(self, f"i_{base}_height_override").setText(values["height"])
+                getattr(self, f"i_{base}_ratio_override").setText(values["ratio"])
+                getattr(self, f"i_{base}_accuracy_override").setText(values["accuracy"])
+                getattr(self, f"i_{base}_secondary_leads").setText(values["leads"])
+                getattr(self, f"i_{base}_thermal_factor").setText(values["thermal"])
+                getattr(self, f"i_{base}_notes").setPlainText(DEFAULT_NOTE)
+                getattr(self, f"box_{base}_Application").setCurrentText(values["application"])
+
+    # =========================================================
     # UI HELPERS
     # =========================================================
     def init_fonts(self):
         """
-        Load a custom font and apply it to all QLabel widgets in the view.
+        Load the monospaced font used for generated/calculated values.
+
+        It is applied only to output widgets so the rest of the UI keeps the
+        system font, which reads better in dense forms.
         """
         current_dir = os.path.dirname(os.path.abspath(__file__))
         relative_font_path = r"Fonts\JetBrainsMono-Bold.ttf"
         whole_path = os.path.join(current_dir, relative_font_path).replace("\\", "/")
 
         font_id = QFontDatabase.addApplicationFont(whole_path)
-        if font_id != -1:
-            font_family = QFontDatabase.applicationFontFamilies(font_id)[0]
-            custom_font = QFont(font_family)
-        else:
-            custom_font = QFont()
+        if font_id == -1:
+            return
 
-        for label in self.findChildren(QLabel):
-            label.setFont(custom_font)
+        font_family = QFontDatabase.applicationFontFamilies(font_id)[0]
+        mono_font = QFont(font_family, 9)
+
+        for widget_name in ("o_HV_amps", "o_LV_amps", "o_TV_amps"):
+            widget = getattr(self, widget_name, None)
+            if widget is not None:
+                widget.setFont(mono_font)
+
+        for prefix, _family_label, _tab_label in FAMILIES:
+            for index in (1, 2, 3):
+                for kind in ("ID", "OD", "H"):
+                    label = getattr(self, f"label_{kind}_{prefix}{index}", None)
+                    if label is not None:
+                        label.setFont(mono_font)
 
     def init_lineedit_select_all(self):
         """
@@ -80,6 +694,11 @@ class MainApp(QMainWindow, Ui_EasyConnectACAD):
         Show a basic information popup.
         """
         QMessageBox.information(self, title, msg)
+
+    def show_status(self, message: str) -> None:
+        """Write a short confirmation into the status bar."""
+        if hasattr(self, "status_hint"):
+            self.status_hint.setText(str(message or "Ready."))
 
     # =========================================================
     # OUTPUT SETTERS
@@ -845,8 +1464,8 @@ class MainApp(QMainWindow, Ui_EasyConnectACAD):
                 text = phase_data[col][row] if row < len(phase_data[col]) else ""
 
                 item = QTableWidgetItem(text)
-                item.setForeground(QColor("black"))
-                item.setBackground(QColor("white"))
+                item.setForeground(QColor(theme.TABLE_TEXT))
+                item.setBackground(QColor(theme.TABLE_BG))
                 item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
 
@@ -1017,8 +1636,8 @@ class MainApp(QMainWindow, Ui_EasyConnectACAD):
                         text = str(one_ct[value_index])
 
                     item = QTableWidgetItem(text)
-                    item.setForeground(QColor("black"))
-                    item.setBackground(QColor("white"))
+                    item.setForeground(QColor(theme.TABLE_TEXT))
+                    item.setBackground(QColor(theme.TABLE_BG if col % 2 == 0 else theme.TABLE_ALT_BG))
                     item.setTextAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
                     item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
 
