@@ -9,6 +9,7 @@ build/
 
 # Virtual environments
 venv/
+.venv/
 .env/
 
 # Qt / PyQt
@@ -18,17 +19,9 @@ venv/
 # IDEs
 .idea/
 
-# Python cache
-__pycache__/
-*.pyc
+# Local application data
+*.db
+ct_projects.db
 
-# IDEs
-.idea/
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
+# Office lock files
+~$*

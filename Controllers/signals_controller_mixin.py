@@ -4,6 +4,24 @@ class SignalsControllerMixin:
         self.view.actionOpen_ACAD.triggered.connect(self.open_ACAD_master_file)
         self.view.actionExport_PDF.triggered.connect(self.view.export_to_excel)
 
+        # botones de export en el header y en la pestaña Summary
+        for button_name in ("btn_export_excel", "btn_summary_export"):
+            button = getattr(self.view, button_name, None)
+            if button is not None:
+                button.clicked.connect(self.view.export_to_excel)
+
+        # CRUD de proyectos guardados (panel Project data)
+        crud_buttons = {
+            "btn_save_project": self.save_current_project,
+            "btn_load_project": self.load_selected_project,
+            "btn_delete_project": self.delete_selected_project,
+            "btn_new_project": self.new_project,
+        }
+        for button_name, handler in crud_buttons.items():
+            button = getattr(self.view, button_name, None)
+            if button is not None:
+                button.clicked.connect(handler)
+
         # botones reset por devanado
         if hasattr(self.view, "btn_reset_CTH"):
             self.view.btn_reset_CTH.clicked.connect(self.reset_cth_family)

@@ -1,10 +1,11 @@
-from Models.templates_model import TemplateModel
+
 from Models.ct_model import CTModel
 
 from Controllers.acad_controller_mixin import AcadControllerMixin
 from Controllers.signals_controller_mixin import SignalsControllerMixin
 from Controllers.data_controller_mixin import DataControllerMixin
 from Controllers.ct_controller_mixin import CTControllerMixin
+from Controllers.quote_controller_mixin import QuoteControllerMixin
 
 
 class Controller(
@@ -12,13 +13,15 @@ class Controller(
     SignalsControllerMixin,
     DataControllerMixin,
     CTControllerMixin,
+    QuoteControllerMixin,
 ):
     def __init__(self, view):
         self.view = view
 
         # models
-        self.templatesModel = TemplateModel()
         self.ctModel = CTModel()
+        self.quote_db = None
+        self.quote_db_error = ""
 
         # AutoCAD refs
         self.pyacad = None
@@ -33,8 +36,10 @@ class Controller(
         self.tv_cts_info_list = []
 
         self.init_ACAD()
+        self.init_quote_db()
         self.connect_signals()
         self.run_all()
+        self.refresh_saved_projects()
 
         if self.doc is not None:
             self.regeneration(self.doc)
@@ -59,3 +64,9 @@ class Controller(
         self.update_all_cth_dimension_labels()
         self.update_all_ctx_dimension_labels()
         self.update_all_ctt_dimension_labels()
+
+        # The Summary tab is a mirror of these tables; refreshing it on every
+        # keystroke would be wasteful, so it is only flagged as stale here and
+        # rebuilt when the user opens that tab.
+        if hasattr(self.view, "mark_summary_dirty"):
+            self.view.mark_summary_dirty()

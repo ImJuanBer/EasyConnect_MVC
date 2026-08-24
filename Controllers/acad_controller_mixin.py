@@ -28,10 +28,12 @@ class AcadControllerMixin:
             self.acadModel = None
             self.doc = None
 
+    MASTER_DWG_NAME = "master_dwg.dwg"
+
     def open_ACAD_master_file(self):
-        acad_file_path = "main_scaled_acad.dwg"
-        current_dir = os.path.dirname(os.path.abspath(__file__))
-        autocad_file_path = os.path.join(current_dir, acad_file_path)
+        # The master drawing lives in the project root, not next to this mixin.
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        autocad_file_path = os.path.join(project_root, self.MASTER_DWG_NAME)
 
         if not os.path.exists(autocad_file_path):
             self.view.pop_up(f"AutoCAD file not found:\n{autocad_file_path}", "Error")

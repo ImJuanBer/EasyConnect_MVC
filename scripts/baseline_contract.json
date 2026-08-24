@@ -1,0 +1,1441 @@
+{
+  "get_data_keys": [
+    "cooling_class",
+    "ct_groups_qty",
+    "ct_pocket_h",
+    "ct_pocket_h0",
+    "cth1_accuracy_override",
+    "cth1_application",
+    "cth1_bushing_angled",
+    "cth1_bushing_od",
+    "cth1_height_override",
+    "cth1_notes",
+    "cth1_ratio_override",
+    "cth1_ratio_type",
+    "cth1_secondary_leads",
+    "cth1_std",
+    "cth1_tag",
+    "cth1_thermal_factor",
+    "cth1_type",
+    "cth2_accuracy_override",
+    "cth2_application",
+    "cth2_bushing_angled",
+    "cth2_bushing_od",
+    "cth2_height_override",
+    "cth2_notes",
+    "cth2_ratio_override",
+    "cth2_ratio_type",
+    "cth2_secondary_leads",
+    "cth2_std",
+    "cth2_tag",
+    "cth2_thermal_factor",
+    "cth2_type",
+    "cth3_accuracy_override",
+    "cth3_application",
+    "cth3_bushing_angled",
+    "cth3_bushing_od",
+    "cth3_height_override",
+    "cth3_notes",
+    "cth3_ratio_override",
+    "cth3_ratio_type",
+    "cth3_secondary_leads",
+    "cth3_std",
+    "cth3_tag",
+    "cth3_thermal_factor",
+    "cth3_type",
+    "ctt1_accuracy_override",
+    "ctt1_application",
+    "ctt1_bushing_angled",
+    "ctt1_bushing_od",
+    "ctt1_height_override",
+    "ctt1_notes",
+    "ctt1_ratio_override",
+    "ctt1_ratio_type",
+    "ctt1_secondary_leads",
+    "ctt1_std",
+    "ctt1_tag",
+    "ctt1_thermal_factor",
+    "ctt1_type",
+    "ctt2_accuracy_override",
+    "ctt2_application",
+    "ctt2_bushing_angled",
+    "ctt2_bushing_od",
+    "ctt2_height_override",
+    "ctt2_notes",
+    "ctt2_ratio_override",
+    "ctt2_ratio_type",
+    "ctt2_secondary_leads",
+    "ctt2_std",
+    "ctt2_tag",
+    "ctt2_thermal_factor",
+    "ctt2_type",
+    "ctt3_accuracy_override",
+    "ctt3_application",
+    "ctt3_bushing_angled",
+    "ctt3_bushing_od",
+    "ctt3_height_override",
+    "ctt3_notes",
+    "ctt3_ratio_override",
+    "ctt3_ratio_type",
+    "ctt3_secondary_leads",
+    "ctt3_std",
+    "ctt3_tag",
+    "ctt3_thermal_factor",
+    "ctt3_type",
+    "ctx1_accuracy_override",
+    "ctx1_application",
+    "ctx1_bushing_angled",
+    "ctx1_bushing_od",
+    "ctx1_height_override",
+    "ctx1_notes",
+    "ctx1_ratio_override",
+    "ctx1_ratio_type",
+    "ctx1_secondary_leads",
+    "ctx1_std",
+    "ctx1_tag",
+    "ctx1_thermal_factor",
+    "ctx1_type",
+    "ctx2_accuracy_override",
+    "ctx2_application",
+    "ctx2_bushing_angled",
+    "ctx2_bushing_od",
+    "ctx2_height_override",
+    "ctx2_notes",
+    "ctx2_ratio_override",
+    "ctx2_ratio_type",
+    "ctx2_secondary_leads",
+    "ctx2_std",
+    "ctx2_tag",
+    "ctx2_thermal_factor",
+    "ctx2_type",
+    "ctx3_accuracy_override",
+    "ctx3_application",
+    "ctx3_bushing_angled",
+    "ctx3_bushing_od",
+    "ctx3_height_override",
+    "ctx3_notes",
+    "ctx3_ratio_override",
+    "ctx3_ratio_type",
+    "ctx3_secondary_leads",
+    "ctx3_std",
+    "ctx3_tag",
+    "ctx3_thermal_factor",
+    "ctx3_type",
+    "frequency",
+    "hv_voltage",
+    "lv_voltage",
+    "pct_down_hv",
+    "pct_down_lv",
+    "pct_down_tv",
+    "so",
+    "transformer_kva",
+    "tv_voltage"
+  ],
+  "get_data_key_count": 130,
+  "get_data_values": {
+    "so": "22235",
+    "ct_groups_qty": "2",
+    "transformer_kva": "33000",
+    "hv_voltage": "69000",
+    "lv_voltage": "6600",
+    "tv_voltage": "0",
+    "cooling_class": "ONAN",
+    "frequency": "60",
+    "ct_pocket_h": "18",
+    "ct_pocket_h0": "20",
+    "pct_down_hv": "10",
+    "pct_down_lv": "0",
+    "pct_down_tv": "0",
+    "cth1_tag": "CTH1",
+    "cth1_application": "PREDEFINED",
+    "cth1_type": "PROTECTION",
+    "cth1_bushing_od": "4",
+    "cth1_bushing_angled": "YES",
+    "cth1_std": "CSA",
+    "cth1_height_override": "4",
+    "cth1_ratio_override": "200/100",
+    "cth1_accuracy_override": "10L200",
+    "cth1_ratio_type": "SR",
+    "cth1_secondary_leads": "2",
+    "cth1_thermal_factor": "2",
+    "cth1_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "cth2_tag": "CTHWTI",
+    "cth2_application": "WTI",
+    "cth2_type": "PROTECTION",
+    "cth2_bushing_od": "4",
+    "cth2_bushing_angled": "YES",
+    "cth2_std": "CSA",
+    "cth2_height_override": "3",
+    "cth2_ratio_override": "390 / 5",
+    "cth2_accuracy_override": "",
+    "cth2_ratio_type": "SR",
+    "cth2_secondary_leads": "",
+    "cth2_thermal_factor": "",
+    "cth2_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "cth3_tag": "CTH2",
+    "cth3_application": "PREDEFINED",
+    "cth3_type": "PROTECTION",
+    "cth3_bushing_od": "4",
+    "cth3_bushing_angled": "YES",
+    "cth3_std": "CSA",
+    "cth3_height_override": "6",
+    "cth3_ratio_override": "",
+    "cth3_accuracy_override": "",
+    "cth3_ratio_type": "SR",
+    "cth3_secondary_leads": "",
+    "cth3_thermal_factor": "",
+    "cth3_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "ctx1_tag": "CTX1",
+    "ctx1_application": "PREDEFINED",
+    "ctx1_type": "PROTECTION",
+    "ctx1_bushing_od": "5",
+    "ctx1_bushing_angled": "YES",
+    "ctx1_std": "CSA",
+    "ctx1_height_override": "4",
+    "ctx1_ratio_override": "200/100",
+    "ctx1_accuracy_override": "10L200",
+    "ctx1_ratio_type": "SR",
+    "ctx1_secondary_leads": "2",
+    "ctx1_thermal_factor": "2",
+    "ctx1_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "ctx2_tag": "CTXWTI",
+    "ctx2_application": "WTI",
+    "ctx2_type": "PROTECTION",
+    "ctx2_bushing_od": "4",
+    "ctx2_bushing_angled": "YES",
+    "ctx2_std": "CSA",
+    "ctx2_height_override": "3",
+    "ctx2_ratio_override": "3610 / 5",
+    "ctx2_accuracy_override": "",
+    "ctx2_ratio_type": "SR",
+    "ctx2_secondary_leads": "",
+    "ctx2_thermal_factor": "",
+    "ctx2_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "ctx3_tag": "CTX2",
+    "ctx3_application": "PREDEFINED",
+    "ctx3_type": "PROTECTION",
+    "ctx3_bushing_od": "4",
+    "ctx3_bushing_angled": "YES",
+    "ctx3_std": "CSA",
+    "ctx3_height_override": "6",
+    "ctx3_ratio_override": "",
+    "ctx3_accuracy_override": "",
+    "ctx3_ratio_type": "SR",
+    "ctx3_secondary_leads": "",
+    "ctx3_thermal_factor": "",
+    "ctx3_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "ctt1_tag": "CTT1",
+    "ctt1_application": "PREDEFINED",
+    "ctt1_type": "PROTECTION",
+    "ctt1_bushing_od": "4",
+    "ctt1_bushing_angled": "YES",
+    "ctt1_std": "CSA",
+    "ctt1_height_override": "4",
+    "ctt1_ratio_override": "200/100",
+    "ctt1_accuracy_override": "10L200",
+    "ctt1_ratio_type": "SR",
+    "ctt1_secondary_leads": "2",
+    "ctt1_thermal_factor": "2",
+    "ctt1_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "ctt2_tag": "CTTWTI",
+    "ctt2_application": "WTI",
+    "ctt2_type": "PROTECTION",
+    "ctt2_bushing_od": "4",
+    "ctt2_bushing_angled": "YES",
+    "ctt2_std": "CSA",
+    "ctt2_height_override": "3",
+    "ctt2_ratio_override": "",
+    "ctt2_accuracy_override": "",
+    "ctt2_ratio_type": "SR",
+    "ctt2_secondary_leads": "",
+    "ctt2_thermal_factor": "",
+    "ctt2_notes": "This CT is intended for use inside a transformer filled with mineral oil.",
+    "ctt3_tag": "CTT2",
+    "ctt3_application": "PREDEFINED",
+    "ctt3_type": "PROTECTION",
+    "ctt3_bushing_od": "4",
+    "ctt3_bushing_angled": "YES",
+    "ctt3_std": "CSA",
+    "ctt3_height_override": "6",
+    "ctt3_ratio_override": "",
+    "ctt3_accuracy_override": "",
+    "ctt3_ratio_type": "SR",
+    "ctt3_secondary_leads": "",
+    "ctt3_thermal_factor": "",
+    "ctt3_notes": "This CT is intended for use inside a transformer filled with mineral oil."
+  },
+  "widgets": {
+    "i_so": {
+      "class": "QLineEdit",
+      "text": "22235",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_ct_groups_qty": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_transformer_kVA": {
+      "class": "QLineEdit",
+      "text": "33000",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_HV_voltage": {
+      "class": "QLineEdit",
+      "text": "69000",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_LV_voltage": {
+      "class": "QLineEdit",
+      "text": "6600",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_TV_voltage": {
+      "class": "QLineEdit",
+      "text": "0",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_Cooling_Class": {
+      "class": "QComboBox",
+      "items": [
+        "ONAN",
+        "ONAN/ONAF",
+        "ONAN/ONAF/ONAF"
+      ],
+      "current_text": "ONAN"
+    },
+    "i_frequency": {
+      "class": "QLineEdit",
+      "text": "60",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_ct_pocket_H": {
+      "class": "QLineEdit",
+      "text": "18",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_ct_pocket_H0": {
+      "class": "QLineEdit",
+      "text": "20",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_pct_down_hv": {
+      "class": "QLineEdit",
+      "text": "10",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_pct_down_lv": {
+      "class": "QLineEdit",
+      "text": "0",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_pct_down_tv": {
+      "class": "QLineEdit",
+      "text": "0",
+      "placeholder": "",
+      "read_only": false
+    },
+    "o_HV_amps": {
+      "class": "QLineEdit",
+      "text": "276.13",
+      "placeholder": "",
+      "read_only": false
+    },
+    "o_LV_amps": {
+      "class": "QLineEdit",
+      "text": "2886.84",
+      "placeholder": "",
+      "read_only": false
+    },
+    "o_TV_amps": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "tab_general": {
+      "class": "QTabWidget"
+    },
+    "actionOpen_ACAD": {
+      "class": "QAction"
+    },
+    "actionExport_PDF": {
+      "class": "QAction"
+    },
+    "btn_reset_CTH": {
+      "class": "QPushButton"
+    },
+    "btn_reset_CTX": {
+      "class": "QPushButton"
+    },
+    "btn_reset_CTT": {
+      "class": "QPushButton"
+    },
+    "tableCTHStacked": {
+      "class": "QTableWidget",
+      "rows": 1,
+      "columns": 4,
+      "h_headers": [
+        "H0",
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    "tableCTXStacked": {
+      "class": "QTableWidget",
+      "rows": 1,
+      "columns": 4,
+      "h_headers": [
+        "X0",
+        "X1",
+        "X2",
+        "X3"
+      ]
+    },
+    "tableCTTStacked": {
+      "class": "QTableWidget",
+      "rows": 1,
+      "columns": 4,
+      "h_headers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "tableHVCTSummary": {
+      "class": "QTableWidget",
+      "rows": 16,
+      "columns": 3,
+      "h_headers": [
+        "CTH1",
+        "CTHWTI",
+        "CTH2"
+      ]
+    },
+    "tableLVCTSummary": {
+      "class": "QTableWidget",
+      "rows": 16,
+      "columns": 3,
+      "h_headers": [
+        "CTX1",
+        "CTXWTI",
+        "CTX2"
+      ]
+    },
+    "tableTVCTSummary": {
+      "class": "QTableWidget",
+      "rows": 16,
+      "columns": 3,
+      "h_headers": [
+        "CTT1",
+        "CTTWTI",
+        "CTT2"
+      ]
+    },
+    "i_CTH1_tag": {
+      "class": "QLineEdit",
+      "text": "CTH1",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH1_Application": {
+      "class": "QComboBox",
+      "items": [
+        "PREDEFINED",
+        "LDC",
+        "WTI"
+      ],
+      "current_text": "PREDEFINED"
+    },
+    "box_CTH1_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTH1_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH1_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTH1_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTH1_height_override": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH1_ratio_override": {
+      "class": "QLineEdit",
+      "text": "200/100",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH1_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "10L200",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH1_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTH1_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH1_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH1_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTH1": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "H0",
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    "label_ID_CTH1": {
+      "class": "QLabel"
+    },
+    "label_OD_CTH1": {
+      "class": "QLabel"
+    },
+    "label_H_CTH1": {
+      "class": "QLabel"
+    },
+    "i_CTH2_tag": {
+      "class": "QLineEdit",
+      "text": "CTHWTI",
+      "placeholder": "",
+      "read_only": true
+    },
+    "box_CTH2_Application": {
+      "class": "QComboBox",
+      "items": [
+        "WTI",
+        "PREDEFINED",
+        "LDC"
+      ],
+      "current_text": "WTI"
+    },
+    "box_CTH2_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTH2_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH2_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTH2_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTH2_height_override": {
+      "class": "QLineEdit",
+      "text": "3",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH2_ratio_override": {
+      "class": "QLineEdit",
+      "text": "390 / 5",
+      "placeholder": "",
+      "read_only": true
+    },
+    "i_CTH2_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH2_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTH2_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH2_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH2_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTH2": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "H0",
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    "label_ID_CTH2": {
+      "class": "QLabel"
+    },
+    "label_OD_CTH2": {
+      "class": "QLabel"
+    },
+    "label_H_CTH2": {
+      "class": "QLabel"
+    },
+    "i_CTH3_tag": {
+      "class": "QLineEdit",
+      "text": "CTH2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH3_Application": {
+      "class": "QComboBox",
+      "items": [
+        "PREDEFINED",
+        "LDC",
+        "WTI"
+      ],
+      "current_text": "PREDEFINED"
+    },
+    "box_CTH3_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTH3_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH3_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTH3_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTH3_height_override": {
+      "class": "QLineEdit",
+      "text": "6",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH3_ratio_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH3_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTH3_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTH3_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH3_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTH3_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTH3": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "H0",
+        "H1",
+        "H2",
+        "H3"
+      ]
+    },
+    "label_ID_CTH3": {
+      "class": "QLabel"
+    },
+    "label_OD_CTH3": {
+      "class": "QLabel"
+    },
+    "label_H_CTH3": {
+      "class": "QLabel"
+    },
+    "i_CTX1_tag": {
+      "class": "QLineEdit",
+      "text": "CTX1",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX1_Application": {
+      "class": "QComboBox",
+      "items": [
+        "PREDEFINED",
+        "LDC",
+        "WTI"
+      ],
+      "current_text": "PREDEFINED"
+    },
+    "box_CTX1_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTX1_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "5",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX1_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTX1_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTX1_height_override": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX1_ratio_override": {
+      "class": "QLineEdit",
+      "text": "200/100",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX1_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "10L200",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX1_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTX1_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX1_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX1_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTX1": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "X0",
+        "X1",
+        "X2",
+        "X3"
+      ]
+    },
+    "label_ID_CTX1": {
+      "class": "QLabel"
+    },
+    "label_OD_CTX1": {
+      "class": "QLabel"
+    },
+    "label_H_CTX1": {
+      "class": "QLabel"
+    },
+    "i_CTX2_tag": {
+      "class": "QLineEdit",
+      "text": "CTXWTI",
+      "placeholder": "",
+      "read_only": true
+    },
+    "box_CTX2_Application": {
+      "class": "QComboBox",
+      "items": [
+        "WTI",
+        "PREDEFINED",
+        "LDC"
+      ],
+      "current_text": "WTI"
+    },
+    "box_CTX2_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTX2_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX2_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTX2_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTX2_height_override": {
+      "class": "QLineEdit",
+      "text": "3",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX2_ratio_override": {
+      "class": "QLineEdit",
+      "text": "3610 / 5",
+      "placeholder": "",
+      "read_only": true
+    },
+    "i_CTX2_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX2_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTX2_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX2_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX2_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTX2": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "X0",
+        "X1",
+        "X2",
+        "X3"
+      ]
+    },
+    "label_ID_CTX2": {
+      "class": "QLabel"
+    },
+    "label_OD_CTX2": {
+      "class": "QLabel"
+    },
+    "label_H_CTX2": {
+      "class": "QLabel"
+    },
+    "i_CTX3_tag": {
+      "class": "QLineEdit",
+      "text": "CTX2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX3_Application": {
+      "class": "QComboBox",
+      "items": [
+        "PREDEFINED",
+        "LDC",
+        "WTI"
+      ],
+      "current_text": "PREDEFINED"
+    },
+    "box_CTX3_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTX3_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX3_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTX3_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTX3_height_override": {
+      "class": "QLineEdit",
+      "text": "6",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX3_ratio_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX3_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTX3_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTX3_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX3_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTX3_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTX3": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "X0",
+        "X1",
+        "X2",
+        "X3"
+      ]
+    },
+    "label_ID_CTX3": {
+      "class": "QLabel"
+    },
+    "label_OD_CTX3": {
+      "class": "QLabel"
+    },
+    "label_H_CTX3": {
+      "class": "QLabel"
+    },
+    "i_CTT1_tag": {
+      "class": "QLineEdit",
+      "text": "CTT1",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT1_Application": {
+      "class": "QComboBox",
+      "items": [
+        "PREDEFINED",
+        "LDC",
+        "WTI"
+      ],
+      "current_text": "PREDEFINED"
+    },
+    "box_CTT1_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTT1_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT1_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTT1_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTT1_height_override": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT1_ratio_override": {
+      "class": "QLineEdit",
+      "text": "200/100",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT1_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "10L200",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT1_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTT1_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT1_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT1_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTT1": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "label_ID_CTT1": {
+      "class": "QLabel"
+    },
+    "label_OD_CTT1": {
+      "class": "QLabel"
+    },
+    "label_H_CTT1": {
+      "class": "QLabel"
+    },
+    "i_CTT2_tag": {
+      "class": "QLineEdit",
+      "text": "CTTWTI",
+      "placeholder": "",
+      "read_only": true
+    },
+    "box_CTT2_Application": {
+      "class": "QComboBox",
+      "items": [
+        "WTI",
+        "PREDEFINED",
+        "LDC"
+      ],
+      "current_text": "WTI"
+    },
+    "box_CTT2_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTT2_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT2_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTT2_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTT2_height_override": {
+      "class": "QLineEdit",
+      "text": "3",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT2_ratio_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": true
+    },
+    "i_CTT2_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT2_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTT2_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT2_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT2_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTT2": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "label_ID_CTT2": {
+      "class": "QLabel"
+    },
+    "label_OD_CTT2": {
+      "class": "QLabel"
+    },
+    "label_H_CTT2": {
+      "class": "QLabel"
+    },
+    "i_CTT3_tag": {
+      "class": "QLineEdit",
+      "text": "CTT2",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT3_Application": {
+      "class": "QComboBox",
+      "items": [
+        "PREDEFINED",
+        "LDC",
+        "WTI"
+      ],
+      "current_text": "PREDEFINED"
+    },
+    "box_CTT3_Type": {
+      "class": "QComboBox",
+      "items": [
+        "PROTECTION",
+        "METERING"
+      ],
+      "current_text": "PROTECTION"
+    },
+    "i_CTT3_Bushing_OD": {
+      "class": "QLineEdit",
+      "text": "4",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT3_bushing_angled": {
+      "class": "QComboBox",
+      "items": [
+        "YES",
+        "NO"
+      ],
+      "current_text": "YES"
+    },
+    "box_CTT3_STD": {
+      "class": "QComboBox",
+      "items": [
+        "CSA",
+        "ANSI",
+        "IEC"
+      ],
+      "current_text": "CSA"
+    },
+    "i_CTT3_height_override": {
+      "class": "QLineEdit",
+      "text": "6",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT3_ratio_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT3_accuracy_override": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "box_CTT3_ratio_type": {
+      "class": "QComboBox",
+      "items": [
+        "SR",
+        "DR",
+        "MR"
+      ],
+      "current_text": "SR"
+    },
+    "i_CTT3_secondary_leads": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT3_thermal_factor": {
+      "class": "QLineEdit",
+      "text": "",
+      "placeholder": "",
+      "read_only": false
+    },
+    "i_CTT3_notes": {
+      "class": "QTextEdit",
+      "text": "This CT is intended for use inside a transformer filled with mineral oil."
+    },
+    "tableCTT3": {
+      "class": "QTableWidget",
+      "rows": 5,
+      "columns": 4,
+      "h_headers": [
+        "T0",
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "label_ID_CTT3": {
+      "class": "QLabel"
+    },
+    "label_OD_CTT3": {
+      "class": "QLabel"
+    },
+    "label_H_CTT3": {
+      "class": "QLabel"
+    }
+  },
+  "missing_attributes": [],
+  "tab_texts": [
+    "DRAW CT'S HV",
+    "DRAW CT'S LV",
+    "DRAW CT'S TV"
+  ],
+  "tab_default_index": 2,
+  "window_size": [
+    1670,
+    1138
+  ]
+}

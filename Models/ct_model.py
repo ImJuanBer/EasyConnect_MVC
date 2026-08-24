@@ -1,8 +1,3 @@
-from pyautocad import Autocad
-import pythoncom
-import win32com.client
-import time
-import re
 import math
 
 
